@@ -1,3 +1,5 @@
+\begingroup
+\hypersetup{pageanchor=false}
 \pagestyle{empty}
 \displayUDC
 
@@ -17,7 +19,7 @@
   \CJKfamily{gbkai}
   \zihao{-2}
   \vspace{10pt}
-  \underline{\bfseries \thecntitle}
+  \bfseries \gscaepTitleUnderline{\thecntitle}
 \end{center}
 
 \begin{center}
@@ -27,7 +29,7 @@
   \underline{\thecnauthor}
 \end{center}
 
-\vspace{20pt}
+\vspace{16pt minus 12pt}
 
 { \noindent
   \CJKfamily{gbkai}
@@ -103,7 +105,7 @@
 \cleardoublepage
 
 \begin{center}
-  \fontspec[Path=caep_fonts/ , BoldFont =  arialbd.ttf]{arial.ttf}
+  \sffamily
   \bfseries
   \fontsize{20pt}{20pt} \selectfont
   \hspace*{\fill}\\
@@ -126,14 +128,14 @@
 \begin{center}
   \zihao{3}
   in
-  \fontspec[Path=caep_fonts/ , BoldFont =  arialbd.ttf ]{arial.ttf}
+  \sffamily
   \\
   \textbf{\thefielden}
 \end{center}
 \vspace{20pt}
 \begin{center}
   \zihao{3}
-  \fontspec[Path=caep_fonts/ , BoldFont =  arialbd.ttf]{arial.ttf}
+  \sffamily
   by\\
   \textbf{\theenauthor}
 \end{center}
@@ -149,7 +151,7 @@
 
 \begin{center}
   \zihao{3}
-  \fontspec[Path=caep_fonts/ , BoldFont =  arialbd.ttf]{arial.ttf}
+  \sffamily
   \textbf{\thethesismonthen}
 \end{center}
 
@@ -163,7 +165,7 @@
 
 \vspace{30pt}
 
-\noindent \begin{tabular}{@{}p{.65\textwidth}p{.35\textwidth}}
+\noindent \begin{tabular}{@{}p{.65\textwidth}@{}p{.35\textwidth}@{}}
   学位论文作者签名: & 签字日期:\qquad \quad 年 \quad 月 \quad 日
 \end{tabular}
 
@@ -177,15 +179,15 @@
 
 \vspace{40pt}
 \begin{flushleft}
-\begin{tabular}{@{}p{.65\textwidth}p{.35\textwidth}}
+\begin{tabular}{@{}p{.65\textwidth}@{}p{.35\textwidth}@{}}
 学位论文作者签名:                          & 导师签名:                                  \\
   \\
 签字日期:\qquad \quad 年 \quad 月 \quad 日 & 签字日期:\qquad \quad 年 \quad 月 \quad 日
 \end{tabular}
 \end{flushleft}
 
-\ctexset{chapter/pagestyle = {fancy}}
-
 \cleardoublepage
+\endgroup
 
+\ctexset{chapter/pagestyle = {fancy}}
 \pagestyle{fancy}

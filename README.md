@@ -1,18 +1,37 @@
 # 中物院研究生院学位论文模板
 
-本模板使用TeX Live 2024发行版制作, 目前还有很多bug, 后续会尽力持续更新, 欢迎大家反馈！
+## 编译
 
-论文编译顺序:
+在 macOS 上安装 MacTeX，在 Windows 上安装 TeX Live。下面的命令适用于 TeX Live 2026。下载完整项目，在 `main.tex` 所在目录打开终端或 PowerShell，任选一种引擎编译。
 
-```
-XeLaTeX -> Biber -> XeLaTeX*2
-```
+| 引擎 | 命令 |
+| --- | --- |
+| XeLaTeX | `latexmk -xelatex main.tex` |
+| LuaLaTeX | `latexmk -lualatex main.tex` |
 
-注:
+生成的论文是 A4 幅面的 `main.pdf`，上边距为 3 cm，下、左、右边距均为 2.5 cm。`latexmk` 会自动运行 Biber 并更新引用和目录。如果使用编辑器手动编译，先用选定的引擎编译一次，再运行 `biber main`，最后用同一引擎编译两次。
 
-- 务必使用`XeLaTeX`编译本模板, 否则将不能调用符合要求的字体.
+若 macOS 上的 Biber 报 `extracting arm64 binary with lipo failed`，请使用表中的 `latexmk` 命令。仓库的 `.latexmkrc` 会从已安装的 Biber 提取本机架构版本到临时目录，供该次编译使用。
 
-- 务必使用`Biber`处理参考文献, 如果用`bibTeX`可能会导致文献输出错误.
+## 字体
+
+请保留与 `main.tex` 同级的 `caep_fonts/` 目录。`fontset=none` 关闭 ctex 的系统字体预设，模板按文件名加载中英文字体，两个平台都免装这些字体。已有论文迁移到此版本时，请把 `fontset=none` 加到 `ctexbook` 的文档类选项中。
+
+| 用途 | 字体 | 项目内的文件 |
+| --- | --- | --- |
+| 中文正文、`\songti` | 宋体 | `simsun.ttc` |
+| `\heiti` | 黑体 | `simhei.ttf` |
+| `\fangsong` | 仿宋 | `simfang.ttf` |
+| `\kaishu` | 楷体 | `simkai.ttf` |
+| 中文封面题名、四级标题、`\simkai` | 楷体_GB2312 | `GB2312.ttf` |
+| 英文正文 | Times New Roman | `times.ttf`、`timesbd.ttf`、`timesi.ttf`、`timesbi.ttf` |
+| 英文封面题名及其他无衬线英文 | Arial | `arial.ttf`、`arialbd.ttf`、`ariali.ttf`、`arialbi.ttf` |
+
+两套英文字体均按常规、粗体、斜体、粗斜体的顺序列出。字体文件各自适用原厂许可。
+
+中英混排可直接写 `\textbf{中文与 English}`，整段加粗可用 `{\bfseries ...}`。英文使用所属字体的粗体字形，中文在当前字体上加粗。在 `\textbf{\textit{中文与 English}}` 中，英文使用粗斜体，汉字保持直立粗体。
+
+## 使用说明
 
 - 参考文献放在文件`reference.bib`中, 如果搞不清楚模板的具体结构, 请不要改动这个文件的名字. 
 
@@ -25,6 +44,18 @@ XeLaTeX -> Biber -> XeLaTeX*2
 \usepackage{bm} % 数学矢量用黑体
 \usepackage{physics} % 物理常用符号
 ```
+
+## 更新说明 2026-12-11
+
+- 本次更新几乎由ChatGPT全权负责，发现问题请各位联系，我们共同把模板维护好，方便学弟学妹！
+- 模板新增 LuaLaTeX 支持。现在可以在项目根目录运行 `latexmk -xelatex main.tex` 或 `latexmk -lualatex main.tex`，由 `latexmk` 自动调用 Biber 处理参考文献。
+- 两种引擎都从 `caep_fonts/` 读取院里要求的中英文字体，仓库也补齐了仿宋字体文件。中英混排时，一条 `\textbf{中文与 English}` 就能给整段文字加粗。汉字在当前字体上加粗，英文使用 Times New Roman 或 Arial 自带的粗体字形。
+- 模板明确指定 A4 纸张，上边距为 3 cm，下、左、右边距均为 2.5 cm。中文封面的长题名可以带下划线换行，声明页的签名栏也已调整到版心以内。
+- 修正了目录中“参考文献”和“附录”的跳转位置。即使参考文献跨页，点击目录条目也会跳到参考文献首页。附录表格按所在附录重新编号，例如表 A.1、表 B.1。
+
+**旧稿升级。** 请将新版 `caep_fonts/` 放在主文件旁，并在 `\documentclass` 的 `ctexbook` 选项中加入 `fontset=none`，让模板直接使用项目内的字体。
+
+**本地编译验证。** 在 macOS 的 TeX Live 2026 环境中，两种引擎均通过了示例论文编译、字体和版面测试，生成的示例论文均为 33 页 A4。
 
 ## 更新说明 2025 - 05 - 12
 

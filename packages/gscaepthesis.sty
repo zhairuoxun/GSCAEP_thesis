@@ -22,20 +22,44 @@
 
 \setcounter{secnumdepth}{3}
 
-% 设置英文字体
+% 从 main.tex 同级的 caep_fonts/ 加载字体，两种引擎共用同一套文件。
 \usepackage{fontspec}
-\setmainfont[BoldFont = timesbd.ttf,Path=caep_fonts/]{times.ttf}
+\setmainfont[
+  Path=caep_fonts/, BoldFont=timesbd.ttf,
+  ItalicFont=timesi.ttf, BoldItalicFont=timesbi.ttf
+]{times.ttf}
+\setsansfont[
+  Path=caep_fonts/, BoldFont=arialbd.ttf,
+  ItalicFont=ariali.ttf, BoldItalicFont=arialbi.ttf
+]{arial.ttf}
 
-%设置中文字体
-\setCJKmainfont[Path=caep_fonts/]{simsun.ttc} %宋体
-\setCJKmainfont[Path=caep_fonts/ , AutoFakeBold]{simsun.ttc}%宋体的加粗
+\renewcommand*{\CJKrmdefault}{zhsong}
+\renewcommand*{\CJKsfdefault}{zhhei}
+\renewcommand*{\CJKttdefault}{zhfs}
+% 中文字体只有常规字形。斜体环境中的汉字保持直立，遇到粗体仍加粗。
+\newcommand*{\gscaep@CJKboldstrength}{4}
+\newcommand*{\gscaep@setCJKfont}[3][]{%
+  #2[Path=caep_fonts/, #1,
+     BoldFont=#3, BoldFeatures={FakeBold=\gscaep@CJKboldstrength},
+     ItalicFont=#3,
+     BoldItalicFont=#3, BoldItalicFeatures={FakeBold=\gscaep@CJKboldstrength}]{#3}%
+}
+\gscaep@setCJKfont[FontIndex=0]{\setCJKmainfont}{simsun.ttc}
+\gscaep@setCJKfont{\setCJKsansfont}{simhei.ttf}
+\gscaep@setCJKfont{\setCJKmonofont}{simfang.ttf}
+\gscaep@setCJKfont{\setCJKfamilyfont{zhkai}}{simkai.ttf}
+\gscaep@setCJKfont{\setCJKfamilyfont{gbkai}}{GB2312.ttf}
 
-\setCJKfamilyfont{gbkai}[Path=caep_fonts/ , AutoFakeBold]{GB2312.ttf}
-\newcommand{\simkai}{\CJKfamily{gbkai}} %楷体
+\providecommand*{\songti}{\CJKfamily{zhsong}}
+\providecommand*{\heiti}{\CJKfamily{zhhei}}
+\providecommand*{\fangsong}{\CJKfamily{zhfs}}
+\providecommand*{\kaishu}{\CJKfamily{zhkai}}
+\newcommand*{\simkai}{\CJKfamily{gbkai}} % 封面与四级标题使用楷体_GB2312
 
 
 % 设置页边距
-\usepackage[top = 3cm,bottom = 2.5cm, left = 2.5cm, right = 2.5cm]{geometry}
+\usepackage[a4paper,top=3cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{emptypage}
 
 % 目录左对齐
 \usepackage{tocloft}
@@ -52,6 +76,7 @@
 \usepackage{appendix}
 \renewcommand{\appendixtocname}{附录}
 \newcommand{\gscaepappendix}{
+  \cleardoublepage
   \appendix
   \addappheadtotoc
   \ctexset{
@@ -64,10 +89,10 @@
     section/format = \bfseries\raggedright\zihao{4}
   }
   \zihao{5}
-  \clearpage
   \renewcommand{\thesection}{\Alph{section}}
   \numberwithin{equation}{section}
   \numberwithin{figure}{section}
+  \numberwithin{table}{section}
   \renewcommand{\theequation}{\thesection-\arabic{equation}}
   \renewcommand{\thefigure}{\thesection.\arabic{figure}}
   \begin{center}
@@ -109,6 +134,13 @@
 
 % 实现长下划线功能的宏包
 \usepackage{ulem}
+\ifXeTeX
+  \usepackage{xeCJKfntef}
+  \newcommand{\gscaepTitleUnderline}[1]{\CJKunderline{#1}}
+\else
+  \usepackage{lua-ul}
+  \newcommand{\gscaepTitleUnderline}[1]{\underLine{#1}}
+\fi
 
 %定义关键词
 \newcommand{\keywordscn}[1]{\newcommand{\thekeywordscn}{#1}}
@@ -203,11 +235,11 @@
 
 % 定义参考文献的格式
 \usepackage[backend=biber,style=gb7714-2015, uniquename=init, gbfieldtype=true, gbpunctin=false, gbfootbib=true, gbnamefmt=lowercase,maxnames=10,doi=false,gbmedium=false]{biblatex}
+\DeclareBibliographyAlias{footnote}{misc}
 
 % 打印参考文献的命令
 \newcommand{\printbibgscaep}{
-  \printbibliography[heading=bibliography,title={参考文献}]
-  \addcontentsline{toc}{chapter}{参考文献}
+  \printbibliography[heading=bibintoc,title={参考文献}]
 }
 
 \newenvironment{acknowledgements}{\chapter*{致谢}\addcontentsline{toc}{chapter}{致谢}}{\clearpage}
@@ -292,7 +324,7 @@
     \makebox[6em][c]{学位授予时间}
     \uline{
     \hfill
-    \makebox[9em][c]{\thedegreedate}
+    \thedegreedate
     \hfill}
     }
     }

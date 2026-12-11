@@ -1,13 +1,12 @@
-\documentclass[zihao = -4,linespread = 1.38889, heading = true,no-math]{ctexbook} %定义文档类型，请勿修改
+\documentclass[fontset=none,zihao = -4,linespread = 1.38889, heading = true,no-math]{ctexbook} % 字体由模板从 caep_fonts/ 加载
 % ---------------------------
 \usepackage{packages/gscaepthesis}
 
-% 编译方式 ： XeLaTeX ——> Biber ——> XeLaTeX *2 
-% 使用bibtex而不用Biber的话可能会导致文献格式错误.
-% 文件夹中内嵌了所需的字体，如果电脑系统安装了这些字体，可以删掉；已经按照院里要求的格式把字体以及字号都设置好，理论上不需要额外修改字体了
+% 在本文件所在目录运行 latexmk -xelatex main.tex 或 latexmk -lualatex main.tex。
+% 两种方式都使用 Biber 处理参考文献。请保留 caep_fonts/ 目录。
 
 % 随机文本生成器-用于测试文本效果 - 实际写作中请去掉
-\usepackage{lipsum}
+\usepackage[auto-lang=false]{lipsum}
 \usepackage{zhlipsum}
 
 
@@ -21,7 +20,7 @@
 \thesisnum{ }%在此填写编号
 
 \cntitle{中国工程物理研究院研究生院学位论文模板}%中文标题
-\entitle{GASCEP Thesis \LaTeX Template}%英文标题
+\entitle{GSCAEP Thesis \LaTeX Template}%英文标题
 \cnauthor{翟若迅}%中文作者
 \enauthor{Ruo-Xun Zhai}%英文作者
 
